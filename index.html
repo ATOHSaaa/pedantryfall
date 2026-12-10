@@ -35,7 +35,7 @@
 <body>
 
 <script>
-    // 公開したスプレッドシートのCSV URLをここに入れる
+    // 単語一覧を返す Google Apps Script の Web アプリ URL
     const gasUrl = 'https://script.google.com/macros/s/AKfycby-s6GLFRZw3lhmIF0CroL7Z5TjDebALGN0jCRZ1wsHDO68yIy2Hvxhg7umfiIWNJfS1Q/exec';
 
 async function fetchWords() {
@@ -59,7 +59,7 @@ async function fetchWords() {
 
         // ランダムな横位置
         a.style.left = Math.random() * 90 + 'vw';
-        // ランダムな落下速度 (5秒〜15秒)
+        // ランダムな落下時間 (20秒〜40秒)
         const duration = Math.random() * 20 + 20;
         a.style.animationDuration = duration + 's';
         
@@ -79,7 +79,7 @@ async function fetchWords() {
         setInterval(() => {
             const randomIndex = Math.floor(Math.random() * words.length);
             createWord(words[randomIndex]);
-        }, 200); // 0.8秒ごとに新しい文字が降る
+        }, 200); // 200ミリ秒（0.2秒）ごとに新しい文字が降る
     }
 
     init();
